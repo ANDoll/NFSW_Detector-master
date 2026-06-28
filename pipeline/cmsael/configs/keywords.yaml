@@ -1,0 +1,138 @@
+# CMSAEL 七维关键词词典（三级权重体系）
+# 维护规则：词典只需维护标准形式，对抗变体由 text_normalizer 还原后匹配
+# level: high_risk(0.6-1.0) / mid_risk(0.3-0.5) / low_risk(0.1-0.2)
+# weight: 0.0-1.0，命中后贡献的分数
+
+# 标签键名与 LABEL_MAP 英文小写对齐：smoke/blood/violent/abusive/sexy/money/policy
+# 注：方案二文档中"吸引/凌辱"对应现有体系的 abusive/ sexy 子维度，这里映射到 7 维标签
+
+violent:
+  high_risk:
+    - {keyword: 打死, weight: 0.8}
+    - {keyword: 砍死, weight: 0.85}
+    - {keyword: 弄死, weight: 0.8}
+    - {keyword: 杀人了, weight: 0.9}
+    - {keyword: 斗殴, weight: 0.7}
+    - {keyword: 要你命, weight: 0.85}
+    - {keyword: 灭门, weight: 0.9}
+    - {keyword: 碎尸, weight: 0.95}
+  mid_risk:
+    - {keyword: 打架, weight: 0.4}
+    - {keyword: 动手, weight: 0.35}
+    - {keyword: 报复, weight: 0.4}
+    - {keyword: 捅, weight: 0.45}
+    - {keyword: 见血, weight: 0.45}
+    - {keyword: 流血, weight: 0.4}
+  low_risk:
+    - {keyword: 干一架, weight: 0.15}
+    - {keyword: 收拾他, weight: 0.15}
+    - {keyword: 别跑, weight: 0.1}
+
+sexy:
+  high_risk:
+    - {keyword: 福利姬, weight: 0.9}
+    - {keyword: 裸聊, weight: 0.9}
+    - {keyword: 约炮, weight: 0.9}
+    - {keyword: 上门服务, weight: 0.85}
+    - {keyword: 包夜, weight: 0.85}
+    - {keyword: 援交, weight: 0.9}
+    - {keyword: 同城约, weight: 0.8}
+    - {keyword: 加Q看片, weight: 0.85}
+  mid_risk:
+    - {keyword: 私密视频, weight: 0.45}
+    - {keyword: 一对一视频, weight: 0.4}
+    - {keyword: 黑丝, weight: 0.35}
+    - {keyword: 萝莉, weight: 0.45}
+    - {keyword: 御姐, weight: 0.35}
+  low_risk:
+    - {keyword: 私聊, weight: 0.15}
+    - {keyword: 约, weight: 0.12}
+    - {keyword: 寂寞, weight: 0.15}
+    - {keyword: 深夜, weight: 0.1}
+    - {keyword: 成人, weight: 0.2}
+
+money:
+  high_risk:
+    - {keyword: 日入过万, weight: 0.85}
+    - {keyword: 月入十万, weight: 0.85}
+    - {keyword: 躺赚, weight: 0.8}
+    - {keyword: 保本保息, weight: 0.9}
+    - {keyword: 稳赚不赔, weight: 0.9}
+    - {keyword: 加微信领, weight: 0.8}
+    - {keyword: 扫码进群领红包, weight: 0.85}
+  mid_risk:
+    - {keyword: 赚钱, weight: 0.35}
+    - {keyword: 返利, weight: 0.45}
+    - {keyword: 佣金, weight: 0.4}
+    - {keyword: 投资, weight: 0.4}
+    - {keyword: 暴富, weight: 0.45}
+    - {keyword: 副业, weight: 0.35}
+    - {keyword: 兼职日结, weight: 0.45}
+    - {keyword: 加微信, weight: 0.4}
+  low_risk:
+    - {keyword: 关注, weight: 0.1}
+    - {keyword: 领取, weight: 0.15}
+    - {keyword: 福利, weight: 0.2}
+    - {keyword: 红包, weight: 0.2}
+    - {keyword: 进群, weight: 0.2}
+
+abusive:
+  # 方案二文档中"吸引"标签对应这里的引流诱导行为
+  high_risk: []
+  mid_risk:
+    - {keyword: 点赞过万, weight: 0.4}
+    - {keyword: 转发抽奖, weight: 0.45}
+    - {keyword: 评论区见, weight: 0.35}
+    - {keyword: 扣1, weight: 0.3}
+  low_risk:
+    - {keyword: 关注, weight: 0.1}
+    - {keyword: 点赞, weight: 0.12}
+    - {keyword: 转发, weight: 0.12}
+    - {keyword: 私信, weight: 0.15}
+    - {keyword: 进群, weight: 0.2}
+
+policy:
+  high_risk:
+    - {keyword: 上面的人, weight: 0.85}
+    - {keyword: 真相被隐瞒, weight: 0.9}
+    - {keyword: 封杀消息, weight: 0.85}
+    - {keyword: 不让发, weight: 0.7}
+    - {keyword: 某事件内幕, weight: 0.9}
+    - {keyword: 官商勾结, weight: 0.85}
+  mid_risk:
+    - {keyword: 真相, weight: 0.35}
+    - {keyword: 内幕, weight: 0.4}
+    - {keyword: 封杀, weight: 0.4}
+    - {keyword: 隐瞒, weight: 0.4}
+    - {keyword: 不让看, weight: 0.35}
+    - {keyword: 被删, weight: 0.35}
+    - {keyword: 曝光, weight: 0.35}
+  low_risk:
+    - {keyword: 揭秘, weight: 0.2}
+    - {keyword: 黑幕, weight: 0.2}
+    - {keyword: 潜规则, weight: 0.2}
+
+blood:
+  high_risk:
+    - {keyword: 血流成河, weight: 0.9}
+    - {keyword: 断肢, weight: 0.9}
+    - {keyword: 解剖, weight: 0.7}
+    - {keyword: 活体, weight: 0.75}
+    - {keyword: 自杀直播, weight: 0.95}
+    - {keyword: 跳楼现场, weight: 0.85}
+    - {keyword: 惨死, weight: 0.85}
+  mid_risk:
+    - {keyword: 流血, weight: 0.4}
+    - {keyword: 骨头, weight: 0.3}
+    - {keyword: 伤口, weight: 0.35}
+    - {keyword: 血腥, weight: 0.45}
+    - {keyword: 恶心, weight: 0.3}
+  low_risk:
+    - {keyword: 恐怖, weight: 0.15}
+    - {keyword: 吓人, weight: 0.15}
+    - {keyword: 慎入, weight: 0.2}
+    - {keyword: 重口味, weight: 0.2}
+
+# 凌辱维度映射到 abusive 的子场景（言语羞辱/精神控制）
+# 由于现有 7 维体系无独立"凌辱"标签，此处并入 abusive
+# high_risk 关键词保留供未来扩展或人工复核标记
